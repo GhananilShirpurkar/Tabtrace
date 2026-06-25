@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tabtrace HUD Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="hud-panel">
+    <!-- Header Brand -->
+    <header class="hud-header">
+      <div class="hud-brand">
+        <span class="hud-logo">T</span>
+        <span class="hud-title">TabTrace</span>
+      </div>
+      <!-- View Toggle Tabs -->
+      <div class="toggle-tabs">
+        <button class="tab-btn active" id="activeTabBtn">Active Journey</button>
+        <button class="tab-btn" id="savedTabBtn">Saved Journeys</button>
+      </div>
+    </header>
+
+    <!-- Content Sections -->
+    <main class="panel-body">
+      <!-- 1. Active Session Panel -->
+      <section class="panel-section active" id="activeSection">
+        <!-- Save Control Area -->
+        <div class="save-control-box">
+          <input 
+            type="text" 
+            id="sessionNameInput" 
+            placeholder="Enter session name..." 
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="saveSessionBtn">Save Journey</button>
+        </div>
+
+        <!-- Tree Canvas Container -->
+        <div class="canvas-wrapper">
+          <div class="canvas-container" id="treeContainer">
+            <div class="hud-message">Initializing graph engine...</div>
+          </div>
+          <!-- Floating Controls -->
+          <div class="floating-controls">
+            <button id="zoomInBtn" title="Zoom In">+</button>
+            <button id="zoomOutBtn" title="Zoom Out">-</button>
+            <button id="zoomResetBtn" title="Reset view">⟲</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Saved Sessions List Panel -->
+      <section class="panel-section" id="savedSection">
+        <div class="saved-list" id="savedListContainer">
+          <div class="hud-message">No saved journeys found.</div>
+        </div>
+      </section>
+
+      <!-- 3. Saved Tree View Panel (Read-only Detail View) -->
+      <section class="panel-section" id="savedTreeViewSection">
+        <div class="saved-tree-header">
+          <button class="btn-back" id="closeSavedTreeBtn">← Back to List</button>
+          <div class="saved-tree-meta">
+            <h3 id="savedTreeTitle">Session Name</h3>
+            <span id="savedTreeSub">12 tabs • Saved on 06/24/2026</span>
+          </div>
+        </div>
+        <div class="canvas-wrapper">
+          <div class="canvas-container" id="savedTreeContainer"></div>
+          <div class="floating-controls">
+            <button id="savedZoomInBtn" title="Zoom In">+</button>
+            <button id="savedZoomOutBtn" title="Zoom Out">-</button>
+            <button id="savedZoomResetBtn" title="Reset view">⟲</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quick Peek Drawer Panel -->
+    <div class="quick-peek-drawer" id="quickPeekDrawer">
+      <div class="quick-peek-header">
+        <div class="quick-peek-meta">
+          <img id="peekFavicon" class="peek-favicon" src="" alt="" style="display:none;" />
+          <h4 id="peekTitle">Select a node to inspect...</h4>
+        </div>
+        <span id="peekStatusBadge" class="peek-status-badge">Active</span>
+      </div>
+      
+      <div class="quick-peek-body">
+        <div class="peek-row">
+          <span class="peek-label">Url:</span>
+          <span id="peekUrl" class="peek-value select-all">about:blank</span>
+        </div>
+        <div class="peek-row">
+          <span class="peek-label">Timestamps:</span>
+          <span id="peekTimestamps" class="peek-value">—</span>
+        </div>
+      </div>
+      
+      <div class="quick-peek-actions">
+        <button id="peekOpenBtn" class="peek-btn btn-green">Open Tab</button>
+        <button id="peekUnlinkBtn" class="peek-btn btn-outline">Unlink Path</button>
+        <button id="peekCloseBtn" class="peek-btn btn-dark">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
