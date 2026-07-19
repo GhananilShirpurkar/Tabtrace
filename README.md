@@ -1,47 +1,66 @@
 # TabTrace
 
-> Visual session tree tracer. Track and visualize tab parent-child relationships as an interactive tree.
+**See where your browsing actually went.**
 
 ![demo](assets/demo.png)
 
 ---
 
-## What it does
-
-When researching, your tabs spawn recursively: you search on Google, click three links, open more links from those pages, and quickly lose track of how you got where.
-
-TabTrace monitors tab parent-child relationships and visualizes your browsing paths as a horizontal, interactive tree map. See exactly how you got from a Google search to a Stack Overflow answer to a GitHub fix, helping you retrace your steps or save your research journeys.
+You open Chrome, search something, click a link, open three tabs from that page, follow another link from one of those — and ten minutes later you have no idea how you ended up where you are. TabTrace watches how tabs spawn from each other and draws the whole thing as an interactive tree in your side panel. Every node is a tab. Every branch is a click that opened a new one.
 
 ---
 
 ## Install
 
-> Load manually in Developer Mode:
+1. Download or clone this repo
+2. Open `chrome://extensions` → enable **Developer Mode** (top right)
+3. Click **Load unpacked** → select the `tabtrace` folder (the one with `manifest.json`)
 
-1. Download the extension source files
-2. Go to `chrome://extensions` → enable **Developer Mode** (top right)
-3. Click **Load unpacked** → select the `tabtrace` subdirectory containing `manifest.json`
+Click the TabTrace icon to open the side panel. Your current session tree starts building immediately.
 
-Done. Open the side panel to view your active tree.
+---
+
+## The tree view
+
+The layout runs left-to-right. Each tab is a node box. Tabs that spawned from the same parent are stacked vertically; deeper levels extend to the right. Connectors use clean orthogonal routing — no diagonal lines cluttering the view.
+
+**Navigating the canvas**
+- **Drag** anywhere on the background to pan
+- **Scroll wheel** to zoom in and out
+- Use the **+**, **−**, and reset buttons in the corner for precise zoom control
+
+**Node states**
+- White box with green border = tab is still open
+- Grey box = tab was closed (but stays in the tree so you don't lose your history)
+- Green dot in the corner = currently active tab
 
 ---
 
 ## Features
 
-- Active contextual tab linker — tracks tab creations, mapping parent-child relationships via opener IDs or active contexts
-- Horizontal layout tree — maps sibling tabs vertically and layers levels horizontally from left to right
-- Orthogonal line routing — draws clean right-angle connectors to link nodes without diagonal clutter
-- Interactive SVG viewport — native drag-to-pan, mousewheel zoom, and overlay buttons to zoom and reset the layout
-- Quick Peek drawer — a slide-up panel showing full page titles, URLs, and opened/closed timestamps of clicked nodes
-- Reopen & focus controls — click to focus an active tab or reopen closed tabs directly from their visual node
-- Lineage unlinking — break a parent-child relationship on any node, promoting its subtree to a new independent root
-- Saved journeys — name and archive trees, view saved trees in read-only mode, and export paths as indented Markdown lists
+**Active tree tracking**
+- Background worker tracks every tab creation and maps it to its opener tab via Chrome's `openerTabId`
+- If a tab is opened without a direct link (typed URL, bookmark, keyboard shortcut), TabTrace looks at the currently active tab in that window and uses it as the contextual parent
+- Tab title, URL, and favicon update live as pages load
+- Closed tabs stay in the tree with a `closedAt` timestamp — the history is never lost
+
+**Quick Peek drawer**
+Click any node to slide up the Quick Peek panel. It shows the full title, URL, open/closed status, and timestamps. From there you can:
+- **Switch to Tab** — focuses the tab if it's still open, brings its window to the front
+- **Reopen Tab** — opens a new tab to that URL if it was closed
+- **Unlink** — breaks the parent-child relationship and promotes that node (and its whole subtree) to a new independent root
+
+**Saved journeys**
+Name and save the current tree as a journey snapshot. Saved journeys show up in the Saved tab as a card list with node count and date. Each one can be:
+- **Viewed** — renders the full tree in a read-only interactive viewport
+- **Exported as Markdown** — generates an indented list of the browsing path, with titles, URLs, and closed markers, ready to paste into notes
+- **Deleted** when no longer needed
 
 ---
 
 ## Stack
 
-`Vanilla JS` · `Manifest V3` · `SVG Viewport Engine` · `Chrome Side Panel API` · `Chrome Storage API`
+`Vanilla JS` · `Manifest V3` · `SVG rendering engine` · `Chrome Side Panel API` · `Chrome Tabs API` · `Chrome Storage API`
 
 ---
 
